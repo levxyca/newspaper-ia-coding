@@ -4,7 +4,15 @@ import {
   renderHeadline,
   renderSections,
   renderListing,
+  showLoading,
+  clearRegions,
+  hideError,
+  showError,
+  setNewspaperBusy,
 } from './render/newspaper.js';
+
+const ERROR_MSG =
+  "Could not load today's stories. Check your connection and reload.";
 
 function setEditionDate() {
   const el = document.getElementById('edition-date');
@@ -24,18 +32,17 @@ function setEditionDate() {
   el.setAttribute('datetime', isoDate);
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
-  setEditionDate();
+async function loadEdition() {
+  hideError();
+  showLoading();
+  setNewspaperBusy(true);
 
   try {
     const ids = await fetchTopStoryIds(10);
     const stories = await fetchStories(ids);
 
-    if (stories.length < 10) {
-      console.warn(
-        `Expected 10 HN stories, received ${stories.length}; skipping render`,
-      );
-      return;
+    if (stories.length !== 10) {
+      throw new Error(`Expected 10 stories, received ${stories.length}`);
     }
 
     renderHeadline(stories[0]);
@@ -50,5 +57,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   } catch (err) {
     console.error('Failed to load HN stories:', err);
+    clearRegions();
+    showError(ERROR_MSG);
+  } finally {
+    setNewspaperBusy(false);
   }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setEditionDate();
+  loadEdition();
 });

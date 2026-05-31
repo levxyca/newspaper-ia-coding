@@ -112,7 +112,7 @@ Atomic development phases for **The Hacker News Daily**. Source of truth: **ROAD
 
 ## Phase 4 — Loading & error states
 
-**Status:** `TODO`
+**Status:** `DONE`
 
 **Objective:** Make fetch lifecycle visible so users never see a blank page on slow or failed loads.
 

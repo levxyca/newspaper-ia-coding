@@ -26,6 +26,52 @@ export function formatRelativeTime(unixSeconds) {
   return rtf.format(Math.round(diffSec / 86400), 'day');
 }
 
+const REGION_IDS = ['headline', 'sections', 'listing'];
+
+function setRegionLoading(container) {
+  const p = document.createElement('p');
+  p.className = 'region-loading';
+  p.textContent = 'Loading…';
+  container.replaceChildren(p);
+}
+
+export function showLoading() {
+  for (const id of REGION_IDS) {
+    const el = document.getElementById(id);
+    if (el) setRegionLoading(el);
+  }
+}
+
+export function clearRegions() {
+  for (const id of REGION_IDS) {
+    document.getElementById(id)?.replaceChildren();
+  }
+}
+
+export function hideError() {
+  const el = document.getElementById('error');
+  if (!el) return;
+  el.hidden = true;
+  el.textContent = '';
+}
+
+export function showError(message) {
+  const el = document.getElementById('error');
+  if (!el) return;
+  el.textContent = message;
+  el.hidden = false;
+}
+
+export function setNewspaperBusy(busy) {
+  const newspaper = document.querySelector('.newspaper');
+  if (!newspaper) return;
+  if (busy) {
+    newspaper.setAttribute('aria-busy', 'true');
+  } else {
+    newspaper.removeAttribute('aria-busy');
+  }
+}
+
 function createStoryLink(story) {
   const a = document.createElement('a');
   a.href = getStoryUrl(story);
