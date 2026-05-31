@@ -48,13 +48,6 @@ async function loadEdition() {
     renderHeadline(stories[0]);
     renderSections(stories.slice(1, 4));
     renderListing(stories.slice(4, 10));
-
-    if (import.meta.env.DEV) {
-      console.log(
-        'HN top stories:',
-        stories.map((s) => ({ title: s.title, score: s.score, by: s.by })),
-      );
-    }
   } catch (err) {
     console.error('Failed to load HN stories:', err);
     clearRegions();

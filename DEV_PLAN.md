@@ -145,7 +145,7 @@ Atomic development phases for **The Hacker News Daily**. Source of truth: **ROAD
 
 ## Phase 5 — GitHub Pages deploy
 
-**Status:** `TODO`
+**Status:** `DONE`
 
 **Objective:** Ship the production `dist/` build to GitHub Pages so the live URL loads assets and live HN data.
 
