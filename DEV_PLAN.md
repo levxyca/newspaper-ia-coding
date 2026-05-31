@@ -38,7 +38,7 @@ Atomic development phases for **The Hacker News Daily**. Source of truth: **ROAD
 
 ## Phase 2 — HN API client
 
-**Status:** `TODO`
+**Status:** `DONE`
 
 **Objective:** Fetch the top 10 story IDs and full item JSON in parallel, exposed as pure JS functions with no DOM.
 
