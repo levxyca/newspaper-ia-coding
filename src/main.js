@@ -1,5 +1,10 @@
 import './styles/newspaper.css';
 import { fetchTopStoryIds, fetchStories } from './api/hn.js';
+import {
+  renderHeadline,
+  renderSections,
+  renderListing,
+} from './render/newspaper.js';
 
 function setEditionDate() {
   const el = document.getElementById('edition-date');
@@ -28,14 +33,21 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (stories.length < 10) {
       console.warn(
-        `Expected 10 HN stories, received ${stories.length}`,
+        `Expected 10 HN stories, received ${stories.length}; skipping render`,
       );
+      return;
     }
 
-    console.log(
-      'HN top stories:',
-      stories.map((s) => ({ title: s.title, score: s.score, by: s.by })),
-    );
+    renderHeadline(stories[0]);
+    renderSections(stories.slice(1, 4));
+    renderListing(stories.slice(4, 10));
+
+    if (import.meta.env.DEV) {
+      console.log(
+        'HN top stories:',
+        stories.map((s) => ({ title: s.title, score: s.score, by: s.by })),
+      );
+    }
   } catch (err) {
     console.error('Failed to load HN stories:', err);
   }

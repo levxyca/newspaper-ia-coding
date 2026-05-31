@@ -71,7 +71,7 @@ Atomic development phases for **The Hacker News Daily**. Source of truth: **ROAD
 
 ## Phase 3 — Newspaper layout render
 
-**Status:** `TODO`
+**Status:** `DONE`
 
 **Objective:** Render live HN data into the three-tier newspaper UI (headline, sections, listing) with correct links and metadata.
 
