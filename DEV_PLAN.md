@@ -8,7 +8,7 @@ Atomic development phases for **The Hacker News Daily**. Source of truth: **ROAD
 
 ## Phase 1 — Vite scaffold & static shell
 
-**Status:** `TODO`
+**Status:** `DONE`
 
 **Objective:** Bootstrap the Vite vanilla project and show an empty newspaper layout in the browser with no API calls.
 

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Hacker News Daily</title>
+  </head>
+  <body>
+    <header class="masthead">
+      <h1 class="masthead__title">The Hacker News Daily</h1>
+      <p class="masthead__edition">
+        Edition: <time id="edition-date" datetime=""></time>
+      </p>
+    </header>
+
+    <main class="newspaper">
+      <section id="headline" class="region region--headline" aria-label="Headline">
+        <p class="region__placeholder">Headline story will appear here</p>
+      </section>
+
+      <section id="sections" class="region region--sections" aria-label="Sections">
+        <p class="region__label">Sections</p>
+        <div class="sections__slots">
+          <div class="sections__slot" aria-hidden="true"></div>
+          <div class="sections__slot" aria-hidden="true"></div>
+          <div class="sections__slot" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section id="listing" class="region region--listing" aria-label="Story listing">
+        <p class="region__label">More stories</p>
+        <ol class="listing__placeholders" aria-hidden="true">
+          <li class="listing__row"></li>
+          <li class="listing__row"></li>
+          <li class="listing__row"></li>
+          <li class="listing__row"></li>
+          <li class="listing__row"></li>
+          <li class="listing__row"></li>
+        </ol>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
